@@ -2,8 +2,13 @@ Welcome to the grupo2_DAIC_2020 wiki!
 ## Table of contents
 ==Project name==
 ==Description==
+Explicación paso a paso del problema y su resolución en el codigo
 ==Installation==
+
+Importar archivo json de Grafana:
+Pasos
 ==Usage==
+Como se usa detalladamente
 ==Contributing==
 
 	
