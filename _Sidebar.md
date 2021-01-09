@@ -1,5 +1,0 @@
--[Project name](#Project_name)
--[Description](#Description)
--[Installation](#Installation)
--[Usage](#Usage)
--[Contributing](#Contributing)
