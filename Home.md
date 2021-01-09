@@ -8,10 +8,3 @@ Welcome to the grupo2_DAIC_2020 wiki!
 ## Project name
 SISTEMA INTELIGENTE DE MONITOREO Y CONTEO DE PERSONAS
 	
-## Description
-
-	
-## Installation
-
-## Usage
-## Contributing:
