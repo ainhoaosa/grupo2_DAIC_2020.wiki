@@ -1,6 +1,8 @@
 Welcome to the grupo2_DAIC_2020 wiki!
 ## Table of contents
 ==Project name==
+SISTEMA INTELIGENTE DE MONITOREO Y CONTEO DE PERSONAS
+
 ==Description==
 Se ha diseñado un sistema que simula el monitoreo de aforo de un local cuya entrada y salida de personas se produce desde una única entrada.
 
@@ -36,10 +38,74 @@ Pines Digitales:
 Pines Analógicos:
 
 	A0 -> Sensor CO2
+Codigo:
+
+Librerias:
+Primero se instalan las liberias de Grove, hay dis opciones:
+
+- Online install
+
+install/update all dependencies and latest grove.py
+----
+curl -sL https://github.com/Seeed-Studio/grove.py/raw/master/install.sh | sudo bash -s -
+----
+
+
+
+
+-From source code
+----
+git clone https://github.com/Seeed-Studio/grove.py
+
+cd grove.py
+----
+
+#Python2
+----
+sudo pip install .
+----
+
+#Python3
+----
+sudo pip3 install .
+----
+
+
+
+
+Influx:
+----
+curl -sL https://repos.influxdata.com/influxdb.key | sudo apt-key add -
+
+echo "deb https://repos.influxdata.com/debian stretch stable" | sudo tee /etc/apt/sources.list.d/influxdb.list
+
+sudo apt update
+
+sudo apt install influxdb  
+
+sudo systemctl enable influxdb
+
+sudo systemctl start influxdb 
+
+----
+
+
+Grafana:
+Para la visualización de los datos recogidos en la pantalla, se usara Grafana. Para su uso es necesario importar el archivo.json de la carpeta cerradura
 Importar archivo json de Grafana:
-Pasos
+
+Pasos:
+
+En la opción Create:
+----
+Se selecciona la opción Import.
+Luego, se selecciona Upload JSON file.
+Se seleciona el nombre y la carpeta correspondiente.
+----
+
 ==Usage==
 Como se usa detalladamente
+
 ==Contributing==
 
 	
