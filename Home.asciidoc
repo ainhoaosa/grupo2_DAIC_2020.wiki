@@ -71,7 +71,13 @@ sudo pip install .
 sudo pip3 install .
 ----
 
-
+Librerías grove utilizdas:
+----
+from grove.grove_ultrasonic_ranger import GroveUltrasonicRanger
+from grove.factory import Factory
+from grove.adc import ADC
+----
+Debido a un error que se produce al usar la librería del Sensor MQ2. Se ha copiado la clase de este para usar. 
 
 
 Influx:
