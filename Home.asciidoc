@@ -21,7 +21,8 @@ Esta información la podrá ver también el usuario mediante notificaciones ya q
 Se envía la información del aforo calculado a una base de datos para que la gente tenga en cuenta como está la situación antes de ir.
 
 Por seguridad se dispone de un sistema que habilita la apertura de la cerradura en caso de una emergencia
-Explicación paso a paso del problema y su resolución en el codigo
+
+
 ==Installation==
 Lista de Pines utilizados:
 
@@ -86,12 +87,27 @@ sudo apt install influxdb
 sudo systemctl enable influxdb
 
 sudo systemctl start influxdb 
+influx
+
+CREATE DATABASE cerradura
 
 ----
 
 
 Grafana:
-Para la visualización de los datos recogidos en la pantalla, se usara Grafana. Para su uso es necesario importar el archivo.json de la carpeta cerradura
+Para la visualización de los datos recogidos en la pantalla, se usara Grafana. 
+-Instalar librería:
+----
+wget -q -O - https://packages.grafana.com/gpg.key | sudo apt-key add -
+echo "deb https://packages.grafana.com/oss/deb stable main" | sudo tee /etc/apt/sources.list.d/grafana.list
+sudo apt update && sudo apt install -y grafana
+sudo systemctl unmask grafana-server.service
+sudo systemctl start grafana-server
+sudo systemctl enable grafana-server.service
+
+----
+
+Para su uso es necesario importar el archivo.json de la carpeta cerradura
 Importar archivo json de Grafana:
 
 Pasos:
@@ -104,7 +120,29 @@ Se seleciona el nombre y la carpeta correspondiente.
 ----
 
 ==Usage==
-Como se usa detalladamente
+Para resolver el problema se han usado principalmente dos archivos de codigo:
+----
+node.py
+servo_vf.py
+----
+El primero es archivo principal y es el que calcula el aforo. Si se detecta que alguien a entrado mediante el sensor ultrasonico se activa un bucle que espera unos 10 segundos para cerciorarse que de verdad ha entrado alguien. Para ello se detecta una pulsación en el boton que simula el otro sensor ultrasonico.
+Para detectar la salida es el mismo proceso que lo anterior con la diferencia es que primero se detecta el pulso del boton.
+También, detecta si se ha pulsado el boton de emergencia, en este caso es un boton tipo switch. Si se activa la cerradura se mantiene abierta sino se llevara acabo todo el anterior proceso ya explicado.
+
+El segundo archivo es que mira si es necesario abrir o no la cerradura. Para ello, se llama a la función
+----
+def cambio(contador, maxi)
+
+Esta devuelve a su vez el estado de la cerradura para mostrarlo en Grafana.
+----
+Esta función cambia la posición del servo 90º para abrir o cerrar. 
+
+ 
+Su uso es muy sencillo. Una vez descargado los archivos .py de la carpeta derradura, se abre el archivo principal node.py y se ejecuta. 
+
+Lo primero sera confirmar al programa si los datos de aforo maximo de la tienda y de las restricciones son correctos. Sino da la opcion de modificarlos.
+Este a su vez calcula segun los datos anteriores cuanto es aforo realmente devido a la actual situación.
+
 
 ==Contributing==
 
