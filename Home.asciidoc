@@ -1,12 +1,16 @@
 Welcome to the grupo2_DAIC_2020 wiki!
 
 ## Table of contents
-
-==Project name==
+* [Project name](#Project_name)
+* [Description](#Description)
+* [Installation](#Installation)
+* [Usage](#Usage)
+* [Contributing](#Contributing)
+##Project name
 
 SISTEMA INTELIGENTE DE MONITOREO Y CONTEO DE PERSONAS
 
-==Description==
+##Description
 Se ha diseñado un sistema que simula el monitoreo de aforo de un local cuya entrada y salida de personas se produce desde una única entrada.
 
 La detección de acceso de una persona se realiza mediante un sensor ultrasonidos HC04. La detección de salida de una persona se realiza mediante la simulación de una pulsación de un boton fisico.
@@ -26,7 +30,7 @@ Se envía la información del aforo calculado a una base de datos para que la ge
 Por seguridad se dispone de un sistema que habilita la apertura de la cerradura en caso de una emergencia
 
 
-==Installation==
+##Installation
 Lista de Pines utilizados:
 
 Pines Digitales:
@@ -128,7 +132,7 @@ Luego, se selecciona Upload JSON file.
 Se seleciona el nombre y la carpeta correspondiente.
 ----
 
-==Usage==
+##Usage
 Para resolver el problema se han usado principalmente dos archivos de codigo:
 ----
 node.py
@@ -153,6 +157,6 @@ Lo primero sera confirmar al programa si los datos de aforo maximo de la tienda 
 Este a su vez calcula segun los datos anteriores cuanto es aforo realmente devido a la actual situación.
 
 
-==Contributing==
+
 
 	
